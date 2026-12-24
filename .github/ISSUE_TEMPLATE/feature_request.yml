@@ -1,7 +1,7 @@
 name: Feature Request (NEED / FEAT / SUPL)
 description: Ghi nhận nhu cầu, tính năng hoặc yêu cầu phi chức năng FoodGo
 title: "[FEAT] "
-labels: []
+labels: ["needs-analysis"]
 body:
   - type: dropdown
     id: requirement_type

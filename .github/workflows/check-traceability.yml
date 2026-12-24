@@ -1,0 +1,49 @@
+name: Check Traceability
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: read
+  contents: read
+
+jobs:
+  check-uc-feat-links:
+    name: Check UC to FEAT links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find UC issues without a FEAT reference
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const result = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: "all",
+              per_page: 100
+            });
+            const userStories = result.filter(issue =>
+              !issue.pull_request && /^\[UC-\d+\]/i.test(issue.title)
+            );
+            const missing = userStories.filter(issue =>
+              !/FEAT liên quan[\s\S]*?FEAT-\d+/i.test(issue.body || "")
+            );
+            const lines = [
+              "# FoodGo traceability check",
+              "",
+              `Checked ${userStories.length} UC issue(s).`,
+              missing.length
+                ? `Found ${missing.length} UC issue(s) without a FEAT reference.`
+                : "All UC issues contain a FEAT reference.",
+              "",
+              ...missing.map(issue => `- #${issue.number} ${issue.title}`)
+            ];
+            await core.summary.addRaw(lines.join("\n")).write();
+            if (missing.length) {
+              core.setFailed(
+                `Traceability gap: ${missing.map(issue => `#${issue.number}`).join(", ")}`
+              );
+            }

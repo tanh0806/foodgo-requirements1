@@ -1,6 +1,11 @@
 name: Check Traceability
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/check-traceability.yml"
+      - "docs/traceability.md"
   schedule:
     - cron: "0 2 * * 1"
   workflow_dispatch:
@@ -26,10 +31,10 @@ jobs:
               per_page: 100
             });
             const userStories = result.filter(issue =>
-              !issue.pull_request && /^\[UC-\d+\]/i.test(issue.title)
+              !issue.pull_request && /^\\[UC-\\d+\\]/i.test(issue.title)
             );
             const missing = userStories.filter(issue =>
-              !/FEAT liên quan[\s\S]*?FEAT-\d+/i.test(issue.body || "")
+              !/FEAT liên quan[\\s\\S]*?FEAT-\\d+/i.test(issue.body || "")
             );
             const lines = [
               "# FoodGo traceability check",
@@ -41,7 +46,7 @@ jobs:
               "",
               ...missing.map(issue => `- #${issue.number} ${issue.title}`)
             ];
-            await core.summary.addRaw(lines.join("\n")).write();
+            await core.summary.addRaw(lines.join("\\n")).write();
             if (missing.length) {
               core.setFailed(
                 `Traceability gap: ${missing.map(issue => `#${issue.number}`).join(", ")}`

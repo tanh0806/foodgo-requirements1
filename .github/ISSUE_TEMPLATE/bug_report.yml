@@ -1,0 +1,49 @@
+name: Bug Report
+description: Báo lỗi hoặc hành vi không mong muốn trong FoodGo
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi
+      description: Nêu ngắn gọn lỗi đang gặp.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Các bước tái hiện
+      placeholder: "1. ...\n2. ...\n3. ..."
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Môi trường
+      placeholder: Trình duyệt, thiết bị, phiên bản
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ ảnh hưởng
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true

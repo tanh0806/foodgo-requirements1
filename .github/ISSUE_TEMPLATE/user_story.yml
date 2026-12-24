@@ -1,0 +1,68 @@
+name: User Story (UC)
+description: Ghi nhận một ca sử dụng FoodGo có thể kiểm thử
+title: "[UC] "
+labels: []
+body:
+  - type: input
+    id: uc_id
+    attributes:
+      label: Mã UC
+      placeholder: UC-01
+    validations:
+      required: true
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User Story
+      placeholder: "Là ..., tôi muốn ..., để ..."
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: feat_id
+    attributes:
+      label: FEAT liên quan
+      placeholder: FEAT-01
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      placeholder: "- [ ] ..."
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: main_flow
+    attributes:
+      label: Main Flow (Happy Path)
+      render: markdown
+  - type: textarea
+    id: exception_flows
+    attributes:
+      label: Exception Flows
+      render: markdown
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: MoSCoW
+      options:
+        - Must-have
+        - Should-have
+        - Could-have
+        - Won't-have
+    validations:
+      required: true
+  - type: dropdown
+    id: kano
+    attributes:
+      label: Kano
+      options:
+        - Basic
+        - Performance
+        - Excitement
+        - Indifferent
+        - Reverse
+    validations:
+      required: true

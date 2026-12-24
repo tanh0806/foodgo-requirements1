@@ -1,6 +1,11 @@
 name: Sync requirement labels
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/labels.yml"
+      - ".github/workflows/sync-labels.yml"
   workflow_dispatch:
 
 permissions:
@@ -11,7 +16,7 @@ jobs:
   sync-labels:
     runs-on: ubuntu-latest
     steps:
-      - name: Create or update labels
+      - name: Create or update labels and classify issues
         uses: actions/github-script@v7
         with:
           script: |
@@ -53,4 +58,48 @@ jobs:
                 await github.rest.issues.createLabel({ owner, repo, ...label });
               }
             }
-            core.info(`Synced ${labels.length} requirement labels.`);
+
+            const needByCode = {
+              "NEED-01": "NEED-01",
+              "NEED-02": "NEED-02",
+              "FEAT-01": "NEED-01",
+              "FEAT-02": "NEED-01",
+              "FEAT-03": "NEED-01",
+              "FEAT-04": "NEED-02",
+              "UC-01": "NEED-01",
+              "UC-02": "NEED-01",
+              "UC-03": "NEED-01",
+              "UC-04": "NEED-01",
+              "UC-05": "NEED-02",
+              "SUPL-01": "NEED-02",
+              "SUPL-02": "NEED-01",
+              "SUPL-03": "NEED-01"
+            };
+            const furpsByCode = {
+              "SUPL-01": "FURPS-R",
+              "SUPL-02": "FURPS-P",
+              "SUPL-03": "FURPS-S"
+            };
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: "all", per_page: 100
+            });
+            let classified = 0;
+            for (const issue of issues.filter(item => !item.pull_request)) {
+              const match = issue.title.match(/^\[(NEED|FEAT|UC|SUPL)-(\d+)\]/i);
+              if (!match) continue;
+              const code = `${match[1].toUpperCase()}-${match[2]}`;
+              const typeLabel = code.startsWith("FEAT-") ? "feature"
+                : code.startsWith("UC-") ? "use-case"
+                : code.startsWith("SUPL-") ? "non-functional" : null;
+              const priorityMatch = (issue.body || "").match(/\*\*Priority:\*\* (P[0-3]-[A-Za-z]+)/i);
+              const issueLabels = ["needs-analysis", needByCode[code]];
+              if (typeLabel) issueLabels.push(typeLabel);
+              if (priorityMatch) issueLabels.push(priorityMatch[1]);
+              if (furpsByCode[code]) issueLabels.push(furpsByCode[code]);
+              await github.rest.issues.addLabels({
+                owner, repo, issue_number: issue.number,
+                labels: [...new Set(issueLabels.filter(Boolean))]
+              });
+              classified += 1;
+            }
+            core.info(`Synced ${labels.length} labels and classified ${classified} FoodGo requirements.`);

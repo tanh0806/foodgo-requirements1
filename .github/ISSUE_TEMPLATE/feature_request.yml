@@ -1,0 +1,82 @@
+name: Feature Request (NEED / FEAT / SUPL)
+description: Ghi nhận nhu cầu, tính năng hoặc yêu cầu phi chức năng FoodGo
+title: "[FEAT] "
+labels: []
+body:
+  - type: dropdown
+    id: requirement_type
+    attributes:
+      label: Loại yêu cầu
+      options:
+        - NEED
+        - FEAT
+        - SUPL
+    validations:
+      required: true
+  - type: input
+    id: requirement_id
+    attributes:
+      label: Mã yêu cầu
+      placeholder: NEED-01 / FEAT-01 / SUPL-01
+    validations:
+      required: true
+  - type: input
+    id: need_id
+    attributes:
+      label: NEED liên quan
+      placeholder: NEED-01
+  - type: textarea
+    id: goal
+    attributes:
+      label: Mục tiêu / nhu cầu nghiệp vụ
+      description: Nêu vấn đề cần giải quyết và giá trị mang lại.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: stakeholders
+    attributes:
+      label: Stakeholder được hưởng lợi
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Viết tiêu chí có thể kiểm tra, mỗi tiêu chí một dòng.
+      placeholder: "- [ ] ..."
+      render: markdown
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Mức ưu tiên
+      options:
+        - P0-Critical
+        - P1-High
+        - P2-Medium
+        - P3-Low
+    validations:
+      required: true
+  - type: dropdown
+    id: furps
+    attributes:
+      label: FURPS+ Type (chỉ bắt buộc với SUPL)
+      options:
+        - Không áp dụng
+        - FURPS-F
+        - FURPS-U
+        - FURPS-R
+        - FURPS-P
+        - FURPS-S
+    validations:
+      required: true
+  - type: textarea
+    id: traceability
+    attributes:
+      label: Traceability / task list
+      description: Dùng issue reference như #12 khi đã có số issue.
+      placeholder: "- [ ] #..."
+      render: markdown

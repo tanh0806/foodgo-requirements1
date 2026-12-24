@@ -1,7 +1,7 @@
 name: User Story (UC)
 description: Ghi nhận một ca sử dụng FoodGo có thể kiểm thử
 title: "[UC] "
-labels: []
+labels: ["use-case", "needs-analysis"]
 body:
   - type: input
     id: uc_id
